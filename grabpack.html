@@ -36,6 +36,20 @@ function animate() {
   
   renderer.render(scene, camera);
 }
-animate();
+animate();// Set a black background so you can see the blue hand
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111111); // Dark grey/black
+
+// Use a lower intensity light
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+
+// Standard blue material (less shiny, more color)
+const blueMaterial = new THREE.MeshStandardMaterial({ 
+    color: 0x0000ff, 
+    roughness: 0.7 
+});
+
   </script>
 </body>
