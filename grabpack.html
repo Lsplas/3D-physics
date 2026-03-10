@@ -1,0 +1,41 @@
+<body>
+  <script>
+    // 1. Setup Scene, Camera, and Renderer
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// 2. Create the Blue Hand (Box)
+const handGeometry = new THREE.BoxGeometry(1, 1.2, 0.3);
+const blueMaterial = new THREE.MeshStandardMaterial({ color: 0x0000ff }); // Pure Blue
+const hand = new THREE.Mesh(handGeometry, blueMaterial);
+scene.add(hand);
+
+// 3. Create the Arm (Cylinder/Wire)
+const armGeometry = new THREE.CylinderGeometry(0.1, 0.1, 5, 32);
+const arm = new THREE.Mesh(armGeometry, blueMaterial);
+arm.position.y = -3; // Position it below the hand
+hand.add(arm); // Attach arm to hand
+
+// 4. Add Lighting
+const light = new THREE.PointLight(0xffffff, 1, 100);
+light.position.set(10, 10, 10);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0x404040)); // Soft white light
+
+camera.position.z = 5;
+
+// 5. Animation Loop
+function animate() {
+  requestAnimationFrame(animate);
+  
+  // Rotate the hand to show it's 3D
+  hand.rotation.y += 0.01;
+  
+  renderer.render(scene, camera);
+}
+animate();
+  </script>
+</body>
